@@ -3557,6 +3557,9 @@ function openInfoModal(type){
         <strong>🪑 Joker banc</strong><br>
         Si ton titulaire est indiqué « n'a pas joué »,
         ton Joker le remplace automatiquement.
+        Si aucun des deux ne joue (ou si aucun Joker n'est choisi),
+        le pire +/- des joueurs ayant joué est appliqué, sans pénalité de -10.
+        Les points du pronostic sont conservés.
         Le Joker reste modifiable jusqu'à 5 minutes
         après le début du match.
       </div>
@@ -4501,18 +4504,11 @@ function getEffectiveScore(
     match.notPlayed[starter]
   ){
 
-    if(
-      pick.joker
-    ){
-
-      return getPlayerScore(
-        pick.joker,
-        match
-      );
-
+    if(pick.joker && !match.notPlayed[pick.joker]){
+      return getPlayerScore(pick.joker, match);
     }
 
-    return 0;
+    return getWorstPlayerScore(match);
 
   }
 
@@ -4552,7 +4548,7 @@ function getEffectivePlayer(
     match.notPlayed[starter]
   ){
 
-    return pick.joker || null;
+    return pick.joker && !match.notPlayed[pick.joker] ? pick.joker : null;
 
   }
 
@@ -4576,15 +4572,7 @@ function getBestPlusMinusPlayers(match){
     return [];
   }
 
-  const playedPlayers =
-    PLAYERS
-      .map(playerData => playerData.name)
-      .filter(player =>
-        !(
-          match.notPlayed &&
-          match.notPlayed[player]
-        )
-      );
+  const playedPlayers = getHistoricalPlayedPlayers(match);
 
   if(!playedPlayers.length){
     return [];
@@ -5939,7 +5927,7 @@ function renderRanking(){
             ${e.noParticipation
               ? `Non-participation · pire +/- ${formatScore(e.fantasy)} · pénalité -10`
               : [
-                  `🏀 ${escapeHTML(e.effectivePlayer || e.starter || "Aucun joueur")} ${formatScore(e.fantasy)}`,
+                  e.starter && !e.effectivePlayer ? `🏀 Aucun joueur sélectionné n’a joué · pire +/- ${formatScore(e.playerPoints)}` : `🏀 ${escapeHTML(e.effectivePlayer || e.starter || "Aucun joueur")} ${formatScore(e.fantasy)}`,
                   `🎯 Prono ${formatScore(e.prono)}`,
                   e.cestPasFini ? `C'est pas finiii ${formatScore(e.cestPasFini)}` : "",
                   e.cocuActive ? "Cocu ×2" : "",
@@ -8247,14 +8235,15 @@ function getFinishedMatchesChronological(){
     .sort((a,b) => new Date(a.start) - new Date(b.start));
 }
 
+function getHistoricalPlayedPlayers(match){
+  return Object.keys(match?.scores || {}).filter(name =>
+    !match.notPlayed?.[name] && match.scores[name] != null &&
+    Number.isFinite(Number(match.scores[name])));
+}
+
 function getWorstPlayerScore(match){
-  if(!match?.scores) return 0;
-  const values = PLAYERS
-    .map(p => p.name)
-    .filter(name => !(match.notPlayed && match.notPlayed[name]))
-    .filter(name => Object.prototype.hasOwnProperty.call(match.scores, name))
-    .map(name => Number(match.scores[name]))
-    .filter(Number.isFinite);
+  const values = getHistoricalPlayedPlayers(match)
+    .map(name => Number(match.scores[name]));
   return values.length ? Math.min(...values) : 0;
 }
 
@@ -8477,7 +8466,7 @@ async function loadSecureGameData(){
     if(!p) continue;
     const k=String(row.match_id);
     scores[k]??={}; notPlayed[k]??={};
-    scores[k][p.name]=row.plus_minus===null?0:Number(row.plus_minus);
+    if(row.plus_minus!==null) scores[k][p.name]=Number(row.plus_minus);
     notPlayed[k][p.name]=row.did_play===false;
   }
 
