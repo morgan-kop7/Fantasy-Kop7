@@ -1,0 +1,132 @@
+/* Fantasy KOP 7 — thème saisonnier, uniquement décoratif. */
+/* Toutes les règles sont limitées à l'état Noël. */
+html[data-fk7-theme="noel"] body {
+  background-color: #032c22!important;
+  background-image:
+    radial-gradient(circle at 18px 22px, rgba(220,249,241,.24) 0 1px, transparent 2px),
+    radial-gradient(circle at 56px 83px, rgba(255,255,255,.14) 0 1.3px, transparent 2.5px),
+    radial-gradient(circle at 112px 35px, rgba(255,255,255,.12) 0 .8px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 0%, #116242 0%, #063921 39%, #032c22 83%)!important;
+  background-size: 154px 143px, 153px 151px, 181px 169px, 100% 100%!important;
+  background-attachment: fixed!important;
+}
+html[data-fk7-theme="noel"] .wrap > header {
+  position: relative;
+  padding-top: 23px;
+  padding-bottom: 24px;
+  border-bottom-color: #9cc8aa;
+}
+html[data-fk7-theme="noel"] .wrap > header::after,
+html[data-fk7-theme="noel"] .basket-court-wrap::after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 13px 10px,#fffde7 0 2px,#ffdb8d 2.8px 3.4px,rgba(251,218,139,.32) 5px,transparent 9px) 0 0/26px 15px repeat-x,
+    linear-gradient(#97b5a3,#508968) 0 3px/100% 1px no-repeat;
+  height: 15px;
+}
+html[data-fk7-theme="noel"] .wrap > header::after {
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  right: 0;
+  z-index: 0;
+}
+html[data-fk7-theme="noel"] .header-brand { position: relative; }
+html[data-fk7-theme="noel"] .header-text > .small:not(.fk7-noel-caption) { display:none; }
+html[data-fk7-theme="noel"] .fk7-noel-caption[hidden] {
+  display:block;
+  color:#e7f8ea!important;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+html[data-fk7-theme="noel"] .fk7-noel-hat[hidden] {
+  display:block;
+  position:absolute;
+  z-index:1;
+  top:-5px;
+  left:28px;
+  width:47px;
+  height:12px;
+  border-radius:12px 9px 10px 9px;
+  background:linear-gradient(180deg,#fff,#e4eee6);
+  box-shadow:0 2px 3px #01251980;
+  transform:rotate(12deg);
+  pointer-events:none;
+}
+html[data-fk7-theme="noel"] .fk7-noel-hat::before {
+  content:"";
+  position:absolute;
+  left:3px;
+  bottom:7px;
+  width:42px;
+  height:33px;
+  border-radius:55% 60% 24% 17%;
+  background:linear-gradient(110deg,#ff7171,#cf1f2c 47%,#930d19);
+  clip-path:polygon(0 100%, 12% 58%, 33% 19%, 53% 0, 76% 10%, 91% 35%,100% 76%,79% 59%,74% 77%,99% 100%);
+}
+html[data-fk7-theme="noel"] .fk7-noel-hat::after {
+  content:"";
+  position:absolute;
+  left:39px;
+  bottom:19px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#fff 30%,#e0e9e3 75%);
+  box-shadow:0 1px 3px #01251970;
+}
+html[data-fk7-theme="noel"] section:not(#tab-admin) > .card {
+  border-color:#81aa92!important;
+  box-shadow:0 5px 20px #021d1650, inset 0 1px 0 #e7f8ea20!important;
+}
+html[data-fk7-theme="noel"] #tab-fantasy .fantasy-section {
+  background:linear-gradient(150deg,#0c613b,#075231 62%,#05452e)!important;
+}
+html[data-fk7-theme="noel"] .basket-court-wrap::before {
+  content:"";
+  display:block;
+  width:100%;
+  aspect-ratio:980/217;
+  background:url("./theme-noel.webp?v=20261220") center bottom / 100% auto no-repeat;
+  pointer-events:none;
+}
+html[data-fk7-theme="noel"] .basket-court {
+  /* Conserver exactement les dimensions, le parquet et les positions des joueurs. */
+  border-color:#f4f8e9!important;
+  box-shadow:0 0 13px rgba(254,244,215,.27),inset 0 0 0 1px rgba(72,37,16,.25)!important;
+}
+html[data-fk7-theme="noel"] .basket-court-wrap::after {
+  margin:2px 3px 0;
+}
+html[data-fk7-theme="noel"] .court-selection-card {
+  border-color:#82b39a!important;
+  background:linear-gradient(145deg,#083e29,#032d1b)!important;
+}
+html[data-fk7-theme="noel"] .fantasy-match-head {
+  border-color:#82b39a!important;
+}
+/* Neige animée uniquement au niveau du bandeau, sous le texte et les commandes. */
+@media (prefers-reduced-motion:no-preference) {
+  html[data-fk7-theme="noel"] .wrap > header {
+    background-image:
+      radial-gradient(circle,#fff8 0 1px,transparent 2px),
+      radial-gradient(circle,#fff5 0 1px,transparent 2px);
+    background-size:55px 69px,83px 97px;
+    animation:fk7-noel-snow 14s linear infinite;
+  }
+}
+@keyframes fk7-noel-snow {
+  from { background-position:0 0,0 0; }
+  to { background-position:0 69px,0 97px; }
+}
+@media (max-width:650px) {
+  html[data-fk7-theme="noel"] .wrap > header { padding-top:20px; padding-bottom:19px; }
+  html[data-fk7-theme="noel"] .fk7-noel-hat[hidden] {
+    left:20px;
+    top:-3px;
+    transform:rotate(12deg) scale(.8);
+    transform-origin:left bottom;
+  }
+}
