@@ -1,0 +1,311 @@
+/* Fantasy KOP 7 — édition Noël 2026. Décoration uniquement, isolée du jeu. */
+html[data-fk7-theme="noel"] {
+  --fk7-noel-garland: url("./theme-noel-garland.webp?v=20261220-v2");
+  --fk7-noel-hat: url("./theme-noel-hat.webp?v=20261220-v2");
+  --fk7-noel-sleigh: url("./theme-noel-sleigh.webp?v=20261220-v4");
+  --fk7-noel-ring: url("./theme-noel-ring.webp?v=20261220-v4");
+  --fk7-noel-snow-surface: url("./theme-noel-snow.webp?v=20261220-v3");
+  --fk7-noel-garland-height: clamp(32px, 6vw, 54px);
+  --fk7-noel-card: #075231;
+  --fk7-noel-frost: #9dc9b0;
+}
+html[data-fk7-theme="noel"] body {
+  background-color:#032c22!important;
+  background-image:
+    radial-gradient(circle at 18px 22px, rgba(220,249,241,.27) 0 1px, transparent 2px),
+    radial-gradient(circle at 56px 83px, rgba(255,255,255,.16) 0 1.3px, transparent 2.5px),
+    radial-gradient(circle at 112px 35px, rgba(255,255,255,.14) 0 .8px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 0%, #116242 0%, #063921 39%, #032c22 83%)!important;
+  background-size:154px 143px,153px 151px,181px 169px,100% 100%!important;
+  background-attachment:fixed!important;
+}
+
+/* Même véritable guirlande de Noël en haut, sous le terrain et en pied de page. */
+html[data-fk7-theme="noel"] .wrap > header {
+  position:relative;
+  padding-top:24px;
+  padding-bottom:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,43%);
+  align-items:center;
+  column-gap:12px;
+  border-bottom:0!important;
+}
+html[data-fk7-theme="noel"] .wrap > header::after,
+html[data-fk7-theme="noel"] .basket-court-wrap::after,
+html[data-fk7-theme="noel"] .legal-footer::before {
+  content:"";
+  display:block;
+  width:100%;
+  height:var(--fk7-noel-garland-height);
+  background:var(--fk7-noel-garland) center / auto 100% repeat-x;
+  pointer-events:none;
+}
+html[data-fk7-theme="noel"] .wrap > header::after {
+  grid-column:1 / -1;
+  margin-top:10px;
+}
+html[data-fk7-theme="noel"] .fk7-noel-scene[hidden] {
+  display:block;
+  width:100%;
+  aspect-ratio:700/233;
+  justify-self:end;
+  max-width:440px;
+  background:var(--fk7-noel-sleigh) center / contain no-repeat;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 8px #001c1680);
+}
+
+html[data-fk7-theme="noel"] .basket-court-wrap::after {
+  height:clamp(23px,5vw,38px);
+  margin-top:3px;
+}
+html[data-fk7-theme="noel"] .legal-footer {
+  max-width:min(960px, calc(100% - 28px));
+  margin:20px auto 8px;
+  padding-top:0;
+  border-top:0;
+}
+html[data-fk7-theme="noel"] .legal-footer::before { flex:0 0 100%; }
+html[data-fk7-theme="noel"] .legal-footer .link-button { text-decoration-color:#b2d8be; }
+
+/* Marque KOP 7 conservée, aucun ajout de nom ou logo du club. */
+html[data-fk7-theme="noel"] .header-brand { position:relative; }
+html[data-fk7-theme="noel"] .header-text > .small:not(.fk7-noel-caption) { display:none; }
+html[data-fk7-theme="noel"] .fk7-noel-caption[hidden] {
+  display:block;
+  color:#e7f8ea!important;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+html[data-fk7-theme="noel"] .fk7-noel-hat[hidden] {
+  display:block;
+  position:absolute;
+  z-index:1;
+  /* Logo de 86 px : le bonnet occupe la partie libre entre les deux cornes. */
+  top:calc(50% - 54px);
+  left:25px;
+  width:36px;
+  aspect-ratio:170/114;
+  background:var(--fk7-noel-hat) center / contain no-repeat;
+  transform:none;
+  pointer-events:none;
+}
+
+/* Traitement commun à Fantasy, Pronostic, Classement, Résultats et Connexion. */
+html[data-fk7-theme="noel"] :is(#tab-fantasy,#tab-prono,#tab-classement,#tab-resultats,#tab-connexion) > .card {
+  background:
+    radial-gradient(circle at 10px 12px,#e6fff324 0 1px,transparent 2px) 0 0/78px 83px,
+    radial-gradient(circle at 34px 57px,#ffffff17 0 1px,transparent 2px) 0 0/105px 109px,
+    linear-gradient(150deg,#0d6240 0%,var(--fk7-noel-card) 55%,#05442f 100%)!important;
+  border-color:var(--fk7-noel-frost)!important;
+  box-shadow:0 6px 24px #021d1650,inset 0 2px 0 #f1fff54d!important;
+}
+html[data-fk7-theme="noel"] :is(#tab-fantasy,#tab-prono,#tab-classement,#tab-resultats,#tab-connexion) > .card > h3 {
+  text-shadow:0 1px 5px #002a1b;
+}
+/* Petit rappel de la guirlande dans le contenu de chaque onglet participant. */
+html[data-fk7-theme="noel"] #tab-fantasy > .fantasy-section::before,
+html[data-fk7-theme="noel"] :is(#tab-prono,#tab-classement,#tab-resultats,#tab-connexion) > .card::before {
+  content:"";
+  display:block;
+  width:100%;
+  height:clamp(17px,3vw,24px);
+  margin:0 0 11px;
+  background:var(--fk7-noel-garland) center / auto 100% repeat-x;
+  pointer-events:none;
+}
+html[data-fk7-theme="noel"] :is(#tab-prono,#tab-resultats) .match,
+html[data-fk7-theme="noel"] #tab-resultats .result-history-item,
+html[data-fk7-theme="noel"] #tab-classement .rank-card,
+html[data-fk7-theme="noel"] #tab-classement .ranking-context,
+html[data-fk7-theme="noel"] .court-selection-card {
+  background:linear-gradient(145deg,#0a4934,#032e22)!important;
+  border-color:#7caf96!important;
+  box-shadow:inset 0 1px 0 #e7f8ea20!important;
+}
+html[data-fk7-theme="noel"] .fantasy-match-head { border-color:#82b39a!important; }
+html[data-fk7-theme="noel"] .tabs .tab:not(.active) { border-color:#709e85!important; }
+html[data-fk7-theme="noel"] .tabs .tab.active {
+  background:#f6fff8!important;
+  color:#075231!important;
+  border-color:#e4faeb!important;
+}
+html[data-fk7-theme="noel"] #tab-classement .ranking-tab.active,
+html[data-fk7-theme="noel"] #tab-fantasy .fantasy-subtab.active {
+  box-shadow:inset 0 0 0 1px #acd5b9!important;
+}
+
+/* Patinoire : glace blanche bleutée, bandes jaunes, cercles d'engagement.
+   Dimensions et coordonnées des joueurs conservées à l'identique. */
+html[data-fk7-theme="noel"] .basket-court {
+  --rink-line: #c19b13;
+  background:
+    repeating-linear-gradient(163deg,transparent 0 34px,#a8d1df28 35px,transparent 36px 68px),
+    repeating-linear-gradient(27deg,transparent 0 48px,#ffffff8a 49px,transparent 50px 92px),
+    radial-gradient(ellipse at 48% 42%,#ffffffb5 0%,#e6f4f8a6 56%,#b5dce5bc 100%),
+    var(--fk7-noel-snow-surface) center / cover no-repeat!important;
+  background-color:#e8f4f7!important;
+  border:3px solid #fff!important;
+  border-radius:clamp(20px,5vw,39px)!important;
+  box-shadow:0 0 12px #f4ffff50,inset 0 0 0 5px #a5cedb45!important;
+  isolation:isolate;
+}
+html[data-fk7-theme="noel"] .basket-court::before {
+  border:2px solid var(--rink-line)!important;
+  border-radius:clamp(16px,4vw,32px)!important;
+  inset:7px!important;
+  pointer-events:none;
+}
+html[data-fk7-theme="noel"] .court-half-line {
+  background:var(--rink-line)!important;
+  width:2px!important;
+}
+html[data-fk7-theme="noel"] .court-center-circle {
+  border-color:var(--rink-line)!important;
+}
+html[data-fk7-theme="noel"] .court-key {
+  top:39%!important;height:22%!important;width:9%!important;
+  border:2px solid var(--rink-line)!important;
+  background:#8cc8db30;
+}
+html[data-fk7-theme="noel"] .court-key-left {
+  left:7px!important;border-left:0!important;border-radius:0 50% 50% 0!important;
+}
+html[data-fk7-theme="noel"] .court-key-right {
+  right:7px!important;border-right:0!important;border-radius:50% 0 0 50%!important;
+}
+html[data-fk7-theme="noel"] .court-hoop {
+  width:7px!important;height:12%!important;
+  background:#fff8;border:2px solid var(--rink-line)!important;border-radius:3px!important;
+}
+html[data-fk7-theme="noel"] .court-hoop-left {left:7px!important;}
+html[data-fk7-theme="noel"] .court-hoop-right {right:7px!important;}
+html[data-fk7-theme="noel"] .court-arc {display:none!important;}
+html[data-fk7-theme="noel"] .basket-court::after {
+  --faceoff: radial-gradient(circle,transparent 0 42%,var(--rink-line) 43% 46%,transparent 47%);
+  background:
+    linear-gradient(90deg,transparent 31.7%,var(--rink-line) 31.7% 32.3%,transparent 32.3% 67.7%,var(--rink-line) 67.7% 68.3%,transparent 68.3%) center / 100% 100% no-repeat,
+    var(--faceoff) 20% 16% / 16% 30% no-repeat,
+    var(--faceoff) 80% 16% / 16% 30% no-repeat,
+    var(--faceoff) 20% 84% / 16% 30% no-repeat,
+    var(--faceoff) 80% 84% / 16% 30% no-repeat!important;
+  inset:9px!important;
+  opacity:.88!important;
+  pointer-events:none;
+  z-index:0!important;
+}
+html[data-fk7-theme="noel"] .court-kop-logo {
+  filter:brightness(0) saturate(100%) invert(26%) sepia(43%) saturate(1554%) hue-rotate(110deg) brightness(90%)!important;
+  opacity:.75!important;
+}
+html[data-fk7-theme="noel"] .court-player-name {
+  background:#075231!important;color:#fff!important;text-shadow:none!important;
+  box-shadow:0 1px 3px #00241955!important;
+}
+html[data-fk7-theme="noel"] .court-player.selected .court-player-name {
+  box-shadow:0 0 0 1px #e8b944,0 1px 3px #00241955!important;
+}
+html[data-fk7-theme="noel"] .court-player.selected {z-index:9!important;}
+/* Une couronne transparente d'étoiles et de boules autour des portraits, jamais sur le visage. */
+html[data-fk7-theme="noel"] :is(.court-photo-wrap,.selection-photo-wrap)::after {
+  content:"";
+  position:absolute;
+  inset:-12%;
+  background:var(--fk7-noel-ring) center / contain no-repeat;
+  pointer-events:none;
+  z-index:2;
+}
+html[data-fk7-theme="noel"] .court-player:nth-of-type(3) .court-photo-wrap::after {inset:-6%;}
+html[data-fk7-theme="noel"] :is(.court-check,.selection-check) {z-index:3;}
+html[data-fk7-theme="noel"] #tab-resultats .result-player-row .player-line {position:relative;}
+html[data-fk7-theme="noel"] #tab-resultats .result-player-row .player-line > .joker-photo {
+  border-radius:50%;
+}
+html[data-fk7-theme="noel"] #tab-resultats .result-player-row .player-line::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:-5px;
+  width:56px;
+  height:56px;
+  transform:translateY(-50%);
+  background:var(--fk7-noel-ring) center / contain no-repeat;
+  pointer-events:none;
+}
+/* Message de Noël, visible sur tous les onglets grâce au bandeau commun. */
+html[data-fk7-theme="noel"] .fk7-noel-greeting[hidden] {
+  display:block;
+  color:#fff1b7;
+  font-size:clamp(12px,1.7vw,16px);
+  font-weight:700;
+  font-style:italic;
+  line-height:1.3;
+  margin-top:5px;
+  text-shadow:0 1px 4px #001c16;
+}
+/* Pictogrammes décoratifs uniquement ; les textes et événements restent inchangés. */
+html[data-fk7-theme="noel"] .fk7-season-icon {
+  display:inline-block;
+  position:relative;
+  width:1.14em;height:1.14em;
+  vertical-align:-.17em;
+  line-height:1;
+  white-space:nowrap;
+}
+html[data-fk7-theme="noel"] .fk7-season-icon .fk7-icon-classic {
+  position:absolute; width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+html[data-fk7-theme="noel"] .fk7-season-icon::before {
+  content:attr(data-noel-icon);
+  display:block;position:absolute;inset:0;text-align:center;
+}
+html[data-fk7-theme="noel"] .fk7-season-icon[data-fk7-kind="bauble"]::before {
+  content:"";
+  inset:17% 8% 0;
+  border-radius:50%;
+  background:radial-gradient(circle at 29% 27%,#fff5d5 0 8%,#ffb4a9 9% 17%,#e4313d 30%,#ac0b23 76%,#6a0614 100%);
+  box-shadow:0 1px 2px #00180c66;
+}
+html[data-fk7-theme="noel"] .fk7-season-icon[data-fk7-kind="bauble"]::after {
+  content:"";position:absolute;top:3%;left:39%;width:22%;height:17%;
+  border-radius:2px;background:linear-gradient(90deg,#9a7516,#ffe9a4,#b38618);
+}
+html[data-fk7-theme="noel"] .fk7-season-icon[data-fk7-kind="bell"]::before {
+  font-size:1.08em;
+  filter:drop-shadow(0 1px 1px #002b217a);
+}
+/* Neige animée discrète uniquement dans le bandeau, respect de la préférence de mouvement. */
+@media (prefers-reduced-motion:no-preference) {
+  html[data-fk7-theme="noel"] .wrap > header {
+    background-image:
+      radial-gradient(circle,#fff8 0 1px,transparent 2px),
+      radial-gradient(circle,#fff5 0 1px,transparent 2px);
+    background-size:55px 69px,83px 97px;
+    animation:fk7-noel-snow 14s linear infinite;
+  }
+}
+@keyframes fk7-noel-snow {
+  from{background-position:0 0,0 0}
+  to{background-position:0 69px,0 97px}
+}
+@media (max-width:800px) {
+  html[data-fk7-theme="noel"] .wrap > header {
+    display:block;
+  }
+  html[data-fk7-theme="noel"] .fk7-noel-scene[hidden] {
+    max-width:460px;
+    margin:10px auto 0;
+  }
+}
+@media (max-width:650px) {
+  html[data-fk7-theme="noel"] .wrap > header { padding-top:20px; }
+  html[data-fk7-theme="noel"] .wrap > header::after { margin-top:10px; }
+  html[data-fk7-theme="noel"] .fk7-noel-hat[hidden] {
+    /* Logo de 66 px : même ancrage relatif, sans recouvrir KOP 7. */
+    left:19px;
+    top:calc(50% - 42px);
+    width:28px;
+  }
+}
