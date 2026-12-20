@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const symbols = {
     "🏀": ["bauble", ""],
-    "🎯": ["wreath", ""],
+    "🎯": ["bell", "🔔"],
     "🏆": ["gift", "🎁"],
     "📊": ["snowman", "⛄"],
     "🪑": ["elf", "🧝"],
